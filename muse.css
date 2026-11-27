@@ -390,8 +390,8 @@ tr:hover {
   font-weight: bold;
   font-family: 'Noto Serif TC', serif;
   color: var(--c-primary);
-  background: #faf5ea url(../css/camus.png) no-repeat left center;
-  background-size: 50px 34px;
+  background: #faf5ea url(../css/letranger.png) no-repeat left center;
+  background-size: 48px 48px;
   border: 1px solid var(--c-primary);
   border-left: 6px solid var(--c-primary);
   margin-left: -35px;
