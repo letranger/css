@@ -14,6 +14,7 @@
   --c-text-light: #666;      /* 次要文字 */
   --c-bg:         #fcfcfa;   /* 頁面底色（微暖白） */
   --c-bg-code:    #f6f8fa;   /* 程式碼底色 */
+  --c-bg-inline:  #e6f0e9;   /* 行內指令底色（淺綠） */
   --c-border:     #d0d7de;   /* 邊框 */
   --c-link:       #1a5a9c;   /* 連結 */
   --c-link-visit: #6a5aac;   /* 已訪問 */
@@ -126,7 +127,6 @@ pre {
   border: 1px solid var(--c-border);
   border-radius: 6px;
   padding: 0.8em;
-  padding-left: 4.5em;
   white-space: pre-wrap;
   background: var(--c-bg-code);
   color: var(--c-text);
@@ -136,7 +136,19 @@ pre {
   line-height: 1.6;
 }
 
-/* 行號 */
+/* 行號：只有真的有行號（-n）的區塊才留 4.5em 的行號欄 */
+pre:has(.linenr) {
+  padding-left: 4.5em;
+}
+
+/* 列表項目內的程式碼區塊：不要再疊瀏覽器預設的 p 上下 1em */
+li > p {
+  margin: 0.3em 0;
+}
+.org-src-container {
+  margin: 0.4em 0 1em;
+}
+
 pre .linenr:not(.org-src-container) {
   content: counter(line);
   counter-increment: line;
@@ -188,6 +200,23 @@ pre.example {
   padding-left: 1em;
   line-height: 1.8;
   border-radius: 6px;
+}
+
+/* Prompt 區塊（#+begin_src prompt）：給 AI 的指令，不編行號、用內文字體 */
+pre.src-prompt {
+  padding-left: 1em;
+  font-family: inherit;
+  background: #f3f8f4;
+  border-left: 4px solid var(--c-primary);
+}
+
+pre.src-prompt code {
+  font-family: inherit;
+}
+
+pre.src-prompt:before {
+  content: "Prompt";
+  color: var(--c-primary);
 }
 
 /* Copy 按鈕（保持原樣） */
@@ -505,6 +534,16 @@ blockquote {
   font-family: Consolas, Monaco, 'Courier New', monospace;
 }
 
+/* 行內指令（Org 的 =…= 與 ~…~） */
+:not(pre) > code {
+  font-size: 1.07em;
+  font-weight: 600;
+  color: var(--c-primary);
+  background: var(--c-bg-inline);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
 .code-container {
   position: relative;
   overflow-x: auto;
@@ -565,3 +604,23 @@ pre.src .org-type              { color: #953800; }
 pre.src .org-preprocessor      { color: #cf222e; }
 pre.src .org-operator          { color: #2c2c2c; }
 pre.src .org-warning           { color: #cf222e; font-weight: bold; }
+
+/* ============================
+   彩色標籤：org 裡寫 ~1 文字 ~1（Doom config.el 匯出前換成 span.badge）
+   1 藍、2 綠、3 橘、4 紫
+   ============================ */
+span.badge {
+  display: inline-block;
+  margin: 0 .2em;
+  padding: 0 .45em;
+  border: 1.5px solid;
+  border-radius: .6em;
+  font-size: .92em;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+span.badge.b1 { color: #2a5a8c; background: #e6eef8; border-color: #2a5a8c; }
+span.badge.b2 { color: #1b5e3a; background: #e8f2ec; border-color: #1b5e3a; }
+span.badge.b3 { color: #a06a00; background: #fff6e0; border-color: #a06a00; }
+span.badge.b4 { color: #7a3a9a; background: #f3e8f8; border-color: #7a3a9a; }
